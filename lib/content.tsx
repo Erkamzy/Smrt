@@ -82,6 +82,6 @@ export const localPartners: { name: string; logo: string }[] = [
 ];
 // LED дэлгэцийн бүтээгдэхүүн, үнийн санал авах тусдаа сайт
 export const ledSite = {
-  href: "https://led-mongolia.vercel.app/",
-  quoteHref: "https://led-mongolia.vercel.app/#quote",
+  href: "https://led-mongolia.web.app/",
+  quoteHref: "https://led-mongolia.web.app/#quote",
 };
