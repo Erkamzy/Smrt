@@ -527,3 +527,159 @@ html.dark .sc-ambient .grain { opacity: 0.06; }
 html.dark .sc-logo-light { display: none; }
 html.dark .sc-logo-dark { display: block; }
 html.dark .sc-logo-pill { background: transparent; box-shadow: none; }
+
+/* ========== Гүйлгэлттэй уялдсан анимаци (components/ScrollVar.tsx → --p: 0..1) ========== */
+/* Hero карт: доош гүйлгэхэд эргэж ар тал нь харагдана */
+.sc-flip {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--p, 0) * 180deg)) rotateX(calc(var(--p, 0) * 12deg));
+  will-change: transform;
+}
+.sc-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.sc-face-back { transform: rotateY(180deg); }
+/* Хажуугийн картууд салж, жижиг хайрцагнууд өөр хурдаар хөдөлнө (parallax) */
+.sc-drift-l { transform: translate(calc(var(--p, 0) * -70px), calc(var(--p, 0) * -50px)) rotate(calc(var(--p, 0) * -10deg)); }
+.sc-drift-r { transform: translate(calc(var(--p, 0) * 70px), calc(var(--p, 0) * -70px)) rotate(calc(var(--p, 0) * 10deg)); }
+.sc-rise { transform: translateY(calc(var(--p, 0) * -90px)); }
+.sc-rise-fast { transform: translateY(calc(var(--p, 0) * -150px)); }
+/* Онцлох тоо гүйлгэх тусам томорно */
+.sc-zoom {
+  transform: scale(calc(0.7 + var(--p, 0) * 0.3));
+  opacity: calc(0.25 + var(--p, 0) * 0.75);
+  transform-origin: center bottom;
+}
+/* Үг үгээр тодрох текст (components/WordReveal.tsx) */
+.sc-word {
+  opacity: clamp(0.18, calc(var(--p, 0) * var(--n, 1) - var(--i, 0)), 1);
+  transition: opacity 0.25s linear;
+}
+/* Наалддаг алхмууд (components/PinnedSteps.tsx) */
+.sc-pin-bar { width: calc(var(--p, 0) * 100%); }
+.sc-card.sc-pin-card {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+.sc-pin-card[data-state="next"] { opacity: 0; transform: perspective(900px) translateX(140px) rotateY(-18deg) scale(0.95); pointer-events: none; }
+.sc-pin-card[data-state="past"] { opacity: 0; transform: perspective(900px) translateX(-140px) rotateY(18deg) scale(0.9); pointer-events: none; }
+.sc-pin-card[data-state="active"] { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-flip, .sc-drift-l, .sc-drift-r, .sc-rise, .sc-rise-fast, .sc-zoom { transform: none; opacity: 1; }
+  .sc-face-back { display: none; }
+  .sc-word { opacity: 1; }
+  .sc-pin-wrap { display: none !important; }
+  .sc-pin-fallback { display: grid !important; }
+}
+
+/* ========== Салбарын "од" хэсэг (components/IndustryConstellation.tsx) ========== */
+.sc-orb {
+  position: relative;
+  z-index: 2;
+  width: 84px;
+  height: 84px;
+  border-radius: 9999px;
+  opacity: var(--o, 0);
+  transform: scale(calc(0.4 + var(--o, 0) * 0.6));
+}
+.sc-orb::before {
+  content: "";
+  position: absolute;
+  inset: -70%;
+  border-radius: inherit;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 55%, transparent), color-mix(in srgb, var(--accent-2) 18%, transparent) 55%, transparent);
+  filter: blur(6px);
+  animation: sc-orb-pulse 3.2s ease-in-out infinite;
+}
+.sc-orb-core {
+  position: relative;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  color: #fff;
+  background: conic-gradient(from 210deg, #b47cff, #ff5fae, #8b3fd1, #5b8cff, #b47cff);
+  box-shadow: 0 0 40px 6px color-mix(in srgb, var(--accent) 60%, transparent), inset 0 2px 10px rgba(255, 255, 255, 0.45);
+  animation: sc-spin-slow 14s linear infinite;
+}
+.sc-orb-core > svg { animation: sc-spin-slow 14s linear infinite reverse; }
+@keyframes sc-orb-pulse { 50% { transform: scale(1.18); opacity: 0.7; } }
+@keyframes sc-spin-slow { to { transform: rotate(360deg); } }
+.sc-line-glow { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 80%, transparent)); }
+.sc-line-chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  offset-rotate: 0deg;
+  white-space: nowrap;
+  border-radius: 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 0.55rem 1rem;
+  font-family: var(--font-display-face), sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Гарчгийн үгс доороос "гарч ирэх" (components/RiseText.tsx) */
+.sc-rise-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.sc-rise-word > span {
+  display: inline-block;
+  transform: translateY(110%) rotate(6deg);
+  transform-origin: left bottom;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--w, 0) * 70ms);
+}
+[data-shown] .sc-rise-word > span { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-orb::before, .sc-orb-core, .sc-orb-core > svg { animation: none; }
+  .sc-rise-word > span { transform: none; transition: none; }
+}
+
+/* ========== Цогц шийдэл: давхарлагдах картууд (components/StackCards.tsx) ========== */
+.sc-stack-item { position: sticky; margin-bottom: 8vh; perspective: 1400px; --enter: 0; }
+.sc-stack-item:last-child { margin-bottom: 0; }
+.sc-stack-inner { transform-origin: 50% 0%; will-change: transform; }
+.sc-sol {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--surface) 92%, var(--accent) 8%), var(--bg));
+  box-shadow: 0 -20px 60px -30px color-mix(in srgb, var(--accent) 55%, transparent), 0 30px 80px -40px rgba(0, 0, 0, 0.6);
+}
+.sc-sol-glow {
+  position: absolute;
+  left: -20%;
+  top: -40%;
+  width: 60%;
+  height: 90%;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 35%, transparent), transparent);
+  filter: blur(40px);
+  opacity: calc(var(--enter) * 0.9);
+  pointer-events: none;
+}
+/* Зураг доороос нээгдэж, томроос жижгэрнэ */
+.sc-sol-media { clip-path: inset(calc((1 - var(--enter)) * 100%) 0 0 0); }
+.sc-sol-media img { transform: scale(calc(1.35 - var(--enter) * 0.35)); transition: filter 0.7s; }
+.sc-sol:hover .sc-sol-media img { filter: saturate(1.25) brightness(1.08); }
+/* Гарчиг, текст, чипүүд ээлжлэн орж ирнэ */
+.sc-sol-title { opacity: clamp(0, calc(var(--enter) * 2.2 - 0.4), 1); transform: translateX(calc((1 - var(--enter)) * -60px)); }
+.sc-sol-text { opacity: clamp(0, calc(var(--enter) * 2.2 - 0.7), 1); transform: translateX(calc((1 - var(--enter)) * -40px)); }
+.sc-sol-chip { opacity: clamp(0, calc(var(--enter) * 3 - 1.4 - var(--k) * 0.25), 1); transform: translateY(calc((1 - var(--enter)) * 24px)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-stack-item { --enter: 1; }
+}
+
+/* Шийдлийн хуудасны зураг: хажуугийн зайг бүдэгрүүлсэн бараан хувилбараар дүүргэнэ (components/ContentPage.tsx) */
+.sc-figure-bg { filter: blur(28px) brightness(0.45) saturate(1.2); transform: scale(1.2); }
+html:not(.dark) .sc-figure-bg { filter: blur(28px) brightness(0.8) saturate(1.1); }

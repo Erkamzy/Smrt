@@ -30,6 +30,12 @@ import LatestNews from "@/components/LatestNews";
 import LogoMarquee from "@/components/LogoMarquee";
 import Reveal from "@/components/Reveal";
 import TiltCard from "@/components/TiltCard";
+import ScrollVar from "@/components/ScrollVar";
+import PinnedSteps from "@/components/PinnedSteps";
+import WordReveal from "@/components/WordReveal";
+import RiseText from "@/components/RiseText";
+import StackCards from "@/components/StackCards";
+import IndustryConstellation from "@/components/IndustryConstellation";
 import { company, localPartners, partners } from "@/lib/content";
 import { getPage, preview } from "@/lib/pages";
 
@@ -110,13 +116,7 @@ function Head({ index, eyebrow, title, highlight, text, center = false }: {
         <span className="u-mute">[{index}]</span> — {eyebrow}
       </p>
       <h2 className="font-display mt-5 text-3xl font-semibold leading-[1.1] sm:text-5xl">
-        {title}
-        {highlight && (
-          <>
-            {" "}
-            <span className="text-gradient">{highlight}</span>
-          </>
-        )}
+        <RiseText parts={[{ text: title }, ...(highlight ? [{ text: highlight, className: "text-gradient" }] : [])]} />
       </h2>
       {text && <p className="u-soft mt-6 text-lg leading-relaxed">{text}</p>}
     </div>
@@ -181,9 +181,32 @@ function PaymentCard() {
   );
 }
 
+// Картын ар тал — hero карт гүйлгэхэд эргэж харагдана
+function PaymentCardBack() {
+  return (
+    <div
+      className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#2a1260] via-[#4a1d86] to-[#1a0b3a] py-6 text-white"
+      style={{ boxShadow: "0 40px 80px -24px rgba(109,40,168,0.75)", border: "1px solid rgba(255,255,255,0.2)" }}
+      aria-hidden="true"
+    >
+      <span className="h-10 w-full bg-black/70" />
+      <div className="flex items-center gap-3 px-6">
+        <span className="h-8 flex-1 rounded bg-white/85" />
+        <span className="rounded bg-white px-2 py-1 font-mono text-xs text-[#2e1a66]">998</span>
+      </div>
+      <div className="flex items-end justify-between px-6">
+        <p className="sc-on-dark-accent max-w-[60%] font-mono text-[10px] leading-relaxed tracking-wider">
+          SECURE CHIP · CONTACTLESS · EMV
+        </p>
+        <span className="font-display text-xs font-semibold tracking-[0.18em]">SMARTCARD</span>
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
-    <main className="u-bg u-fg relative overflow-hidden">
+    <main className="u-bg u-fg relative overflow-clip">
       {/* ===== Hero ===== */}
       <section className="relative">
         <div className="relative mx-auto max-w-6xl px-6 pt-36 text-center sm:pt-44">
@@ -213,7 +236,7 @@ export default function Home() {
         </div>
 
         {/* Бүтээгдэхүүний тайз: 3 карт + гэрэлт нум */}
-        <div style={d(0.35)} className="animate-fade-up relative mx-auto mt-16 h-[19rem] max-w-5xl px-6 sm:mt-20 sm:h-[26rem]">
+        <ScrollVar from={0.55} to={-0.15} style={d(0.35)} className="animate-fade-up relative mx-auto mt-16 h-[19rem] max-w-5xl px-6 sm:mt-20 sm:h-[26rem]">
           {/* Нумыг тайзны доод хэсэгт тасалж, зөөлөн бүдгэрүүлнэ */}
           <div
             className="pointer-events-none absolute inset-x-[-30%] top-0 h-[calc(100%+5rem)] overflow-hidden"
@@ -223,36 +246,43 @@ export default function Home() {
             <div className="sc-horizon top-[58%]" />
           </div>
 
-          <div className="absolute left-[2%] top-[18%] hidden aspect-[1.6] w-[30%] -rotate-[14deg] sm:block" aria-hidden="true">
+          <div className="sc-drift-l absolute left-[2%] top-[18%] hidden aspect-[1.6] w-[30%] -rotate-[14deg] sm:block" aria-hidden="true">
             <div className="sc-float h-full" style={{ animationDelay: "-1s" }}>
               <IdCard />
             </div>
           </div>
-          <div className="absolute right-[3%] top-[16%] hidden aspect-[0.72] w-[18%] rotate-[12deg] sm:block" aria-hidden="true">
+          <div className="sc-drift-r absolute right-[3%] top-[16%] hidden aspect-[0.72] w-[18%] rotate-[12deg] sm:block" aria-hidden="true">
             <div className="sc-float h-full" style={{ animationDelay: "-3.5s" }}>
               <PassportCard />
             </div>
           </div>
 
           <TiltCard className="absolute left-1/2 top-0 aspect-[1.6] w-[86%] max-w-[26rem] -translate-x-1/2 rounded-2xl sm:w-[44%]">
-            <PaymentCard />
+            <div className="sc-flip">
+              <div className="sc-face"><PaymentCard /></div>
+              <div className="sc-face sc-face-back"><PaymentCardBack /></div>
+            </div>
           </TiltCard>
 
-          <div className="sc-card sc-float absolute bottom-[14%] left-[4%] flex items-center gap-3 px-4 py-3 sm:left-[16%]" style={{ animationDelay: "-2s" }}>
+          <div className="sc-rise absolute bottom-[14%] left-[4%] sm:left-[16%]">
+          <div className="sc-card sc-float flex items-center gap-3 px-4 py-3" style={{ animationDelay: "-2s" }}>
             <span className="sc-icon !h-9 !w-9"><Check className="h-4 w-4" /></span>
             <div className="text-left">
               <p className="font-display text-base font-semibold leading-none">78 сек</p>
               <p className="u-soft mt-1 text-xs">Өнгөт карт хэвлэх</p>
             </div>
           </div>
-          <div className="sc-card sc-float absolute bottom-[6%] right-[4%] hidden items-center gap-3 px-4 py-3 sm:right-[14%] sm:flex" style={{ animationDelay: "-4.5s" }}>
+          </div>
+          <div className="sc-rise sc-rise-fast absolute bottom-[6%] right-[4%] hidden sm:right-[14%] sm:block">
+          <div className="sc-card sc-float flex items-center gap-3 px-4 py-3" style={{ animationDelay: "-4.5s" }}>
             <span className="sc-icon !h-9 !w-9"><CreditCard className="h-4 w-4" /></span>
             <div className="text-left">
               <p className="text-sm font-semibold leading-none">Visa · Mastercard</p>
               <p className="u-soft mt-1 text-xs">UnionPay · ₮ карт</p>
             </div>
           </div>
-        </div>
+          </div>
+        </ScrollVar>
 
         {/* Албан ёсны түншүүд */}
         <div className="relative mx-auto max-w-6xl px-6 pb-10 pt-10">
@@ -288,6 +318,7 @@ export default function Home() {
 
       {/* ===== Шийдэл ===== */}
       <section id="solutions" className="relative mx-auto max-w-6xl px-6 py-24">
+        <Reveal>
         <Head
           index="01"
           eyebrow="Шийдэл"
@@ -295,56 +326,58 @@ export default function Home() {
           highlight="цогц шийдэл"
           text="Биет болон дижитал ертөнцөд бүрэн аюулгүй ажиллаж, цахим шилжилтийн боломжийг өсөлт болгон хувиргахад тусална."
         />
+        </Reveal>
 
-        <ul className="mt-16 border-b border-[var(--line)]">
-          {solutions.map(({ Icon, title, text, href, chips }, i) => {
-            const img = photo(href);
-            return (
-              <li key={href}>
-                <Reveal delay={i * 0.08}>
-                  <Link
-                    href={href}
-                    className="group relative grid gap-6 border-t border-[var(--line)] py-10 transition-colors sm:grid-cols-[4rem_1fr_auto] sm:items-center sm:gap-8 md:py-12"
-                  >
-                    {/* Hover үед доороос дүүрэх өнгө */}
-                    <span className="pointer-events-none absolute inset-x-[-1.5rem] inset-y-0 -z-10 origin-bottom scale-y-0 rounded-3xl bg-[var(--surface)] transition-transform duration-500 ease-out group-hover:scale-y-100" />
-
-                    <span className="u-mute font-mono text-sm">0{i + 1}</span>
-
-                    <div className="flex gap-6">
-                      {img && (
-                        <span className="hidden h-28 w-40 shrink-0 overflow-hidden rounded-2xl border border-[var(--line)] md:block">
-                          <img src={img} alt="" loading="lazy" className="h-full w-full object-cover opacity-80 grayscale transition duration-700 group-hover:scale-110 group-hover:opacity-100 group-hover:grayscale-0" />
-                        </span>
-                      )}
-                      <div>
-                        <h3 className="font-display flex items-center gap-3 text-2xl font-semibold transition-transform duration-500 group-hover:translate-x-2 sm:text-4xl">
-                          <Icon className="u-accent h-7 w-7 shrink-0 sm:h-8 sm:w-8" strokeWidth={1.5} />
-                          {title}
-                        </h3>
-                        <p className="u-soft mt-3 max-w-2xl leading-relaxed">{text}</p>
-                        {chips && (
-                          <div className="mt-5 flex flex-wrap gap-2">
-                            {chips.map((c) => <span key={c} className="sc-chip">{c}</span>)}
-                          </div>
-                        )}
-                      </div>
+        <div className="mt-16">
+          <StackCards>
+            {solutions.map(({ Icon, title, text, href, chips }, i) => {
+              const img = photo(href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  className="sc-sol group relative grid overflow-hidden rounded-[2rem] border border-[var(--line)] md:grid-cols-[1.1fr_1fr]"
+                >
+                  <span className="sc-sol-glow" aria-hidden="true" />
+                  <div className="relative flex flex-col p-8 sm:p-10 md:p-12">
+                    <div className="flex items-center justify-between">
+                      <span className="sc-icon !h-12 !w-12"><Icon className="h-6 w-6" strokeWidth={1.5} /></span>
+                      <span className="u-mute font-mono text-sm">0{i + 1} / 0{solutions.length}</span>
                     </div>
-
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[var(--line-strong)] transition duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-[var(--accent-strong)] group-hover:text-white">
-                      <ArrowUpRight className="h-5 w-5" />
+                    <h3 className="sc-sol-title font-display mt-8 text-3xl font-semibold leading-tight sm:text-4xl">{title}</h3>
+                    <p className="sc-sol-text u-soft mt-4 max-w-xl leading-relaxed">{text}</p>
+                    {chips && (
+                      <div className="mt-6 flex flex-wrap gap-2">
+                        {chips.map((c, k) => (
+                          <span key={c} className="sc-chip sc-sol-chip" style={{ "--k": k } as React.CSSProperties}>{c}</span>
+                        ))}
+                      </div>
+                    )}
+                    <span className="mt-auto inline-flex items-center gap-3 pt-10 font-semibold">
+                      Дэлгэрэнгүй
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line-strong)] transition duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-[var(--accent-strong)] group-hover:text-white">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
                     </span>
-                  </Link>
-                </Reveal>
-              </li>
-            );
-          })}
-        </ul>
+                  </div>
+                  <div className="sc-sol-media relative hidden min-h-[22rem] md:block">
+                    {img ? (
+                      <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                    ) : (
+                      <span className="absolute inset-0 bg-gradient-to-br from-[#7b2fa8] to-[#241052]" />
+                    )}
+                    <span className="absolute inset-0 bg-gradient-to-r from-[var(--surface)] via-transparent to-transparent opacity-60" />
+                  </div>
+                </Link>
+              );
+            })}
+          </StackCards>
+        </div>
       </section>
 
       {/* ===== Онцлох бүтээгдэхүүн ===== */}
       <section className="relative mx-auto max-w-6xl px-6 py-8">
-        <Reveal>
+        <Reveal from="scale">
           <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0d0719] p-8 text-white sm:p-12 md:p-16">
             <span className="sc-halo -right-40 -top-40 h-[28rem] w-[28rem]" />
             <div className="sc-grid-bg pointer-events-none absolute inset-0 opacity-40" style={{ "--grid-line": "rgba(255,255,255,0.06)" } as React.CSSProperties} />
@@ -375,7 +408,7 @@ export default function Home() {
                 </Link>
               </div>
 
-              <div className="text-center md:text-right">
+              <ScrollVar from={1} to={0.4} className="sc-zoom text-center md:text-right">
                 <p
                   className="font-display text-[8rem] font-bold leading-none tracking-tighter sm:text-[11rem] lg:text-[13rem]"
                   style={{
@@ -388,27 +421,39 @@ export default function Home() {
                   78″
                 </p>
                 <p className="sc-on-dark-soft font-mono text-sm uppercase tracking-[0.2em]">секундэд өнгөт карт</p>
-              </div>
+              </ScrollVar>
             </div>
           </div>
         </Reveal>
       </section>
 
       {/* ===== Салбар (bento) ===== */}
-      <section id="industries" className="relative mx-auto max-w-6xl px-6 py-24">
+      <section id="industries" className="relative mx-auto max-w-6xl px-6 py-24 lg:pb-0">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <Head index="02" eyebrow="Салбар" title="Мэргэшсэн" highlight="салбарууд" />
+          <Reveal><Head index="02" eyebrow="Салбар" title="Мэргэшсэн" highlight="салбарууд" /></Reveal>
           <Link href="/industry" className="sc-btn sc-btn-ghost">
             Бүх салбар <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="mt-14 grid auto-rows-[16rem] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Том дэлгэцэд: лого → шугам → карт; бусад үед bento grid */}
+        <div className="sc-pin-wrap hidden lg:block">
+          <IndustryConstellation
+            items={industries.map(({ Icon, title, text, href }) => ({
+              icon: <Icon className="h-5 w-5" strokeWidth={1.75} />,
+              title,
+              text,
+              href,
+              img: photo(href),
+            }))}
+          />
+        </div>
+        <div className="sc-pin-fallback mt-14 grid auto-rows-[16rem] gap-4 sm:grid-cols-2 lg:hidden">
           {industries.map(({ Icon, title, text, href, span }, i) => {
             const img = photo(href);
             const big = i === 0;
             return (
-              <Reveal key={href} delay={(i % 4) * 0.08} className={`h-full ${span} ${big ? "sm:col-span-2 sm:row-span-2" : ""}`}>
+              <Reveal key={href} from="scale" delay={(i % 4) * 0.1} className={`h-full ${span} ${big ? "sm:col-span-2 sm:row-span-2" : ""}`}>
                 <Link href={href} className="group relative block h-full overflow-hidden rounded-[1.5rem] border border-[var(--line)] bg-[#120a20]">
                   {img && (
                     <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-[1.2s] ease-out group-hover:scale-110 group-hover:opacity-90" />
@@ -432,7 +477,8 @@ export default function Home() {
       </section>
 
       {/* ===== Хэрхэн ажилладаг ===== */}
-      <section className="relative mx-auto max-w-6xl px-6 py-24">
+      <section className="relative mx-auto max-w-6xl px-6 py-24 lg:py-0">
+        <div className="sc-pin-fallback block lg:hidden">
         <Head
           index="03"
           eyebrow="Хамтын ажиллагаа"
@@ -440,7 +486,8 @@ export default function Home() {
           highlight="хэрэгжилт хүртэл"
           text="Шийдлээ сонгохоос эхлээд нэвтрүүлсний дараах дэмжлэг хүртэл бид тантай хамт байна."
         />
-        <div className="mt-16 grid gap-px overflow-hidden rounded-[1.5rem] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
+        </div>
+        <div className="sc-pin-fallback mt-16 grid gap-px overflow-hidden rounded-[1.5rem] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:hidden">
           {steps.map(({ Icon, title, text }, i) => (
             <Reveal key={title} delay={i * 0.1} className="h-full">
               <div className="group relative h-full bg-[var(--bg)] p-8 transition-colors duration-500 hover:bg-[var(--surface)]">
@@ -457,25 +504,37 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
+        <div className="sc-pin-wrap hidden lg:block">
+          <PinnedSteps
+            steps={steps.map(({ Icon, title, text }) => ({ icon: <Icon className="h-8 w-8" strokeWidth={1.5} />, title, text }))}
+            head={
+              <Head
+                index="03"
+                eyebrow="Хамтын ажиллагаа"
+                title="Санаанаас"
+                highlight="хэрэгжилт хүртэл"
+                text="Шийдлээ сонгохоос эхлээд нэвтрүүлсний дараах дэмжлэг хүртэл бид тантай хамт байна."
+              />
+            }
+          />
+        </div>
       </section>
 
       {/* ===== Бидний тухай + Хамтрагчид ===== */}
       <section id="partners" className="relative py-24">
         <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-2">
-          <Reveal>
+          <Reveal from="left">
             <Head index="04" eyebrow="Бидний тухай" title={`${company.founded} оноос`} highlight="Монголын зах зээлд" />
-            <p className="u-soft mt-6 text-lg leading-relaxed">
-              {company.name} нь төлбөр тооцооны шийдэл, өгөгдөл хамгааллын систем болон хувь
-              хүний мэдээллийн бүртгэлийн цахим системийг Монголын зах зээлд анхлан нэвтрүүлсэн.
-              Дэлхийн цахим аюулгүй байдлын тэргүүлэгч компаниудын албан ёсны төлөөлөгчөөр
-              20 гаруй жил ажиллаж байна.
-            </p>
+            <WordReveal
+              className="mt-6 text-lg leading-relaxed"
+              text={`${company.name} нь төлбөр тооцооны шийдэл, өгөгдөл хамгааллын систем болон хувь хүний мэдээллийн бүртгэлийн цахим системийг Монголын зах зээлд анхлан нэвтрүүлсэн. Дэлхийн цахим аюулгүй байдлын тэргүүлэгч компаниудын албан ёсны төлөөлөгчөөр 20 гаруй жил ажиллаж байна.`}
+            />
             <Link href="/about" className="sc-btn sc-btn-ghost mt-10">
               Бидний тухай <ArrowRight className="h-4 w-4" />
             </Link>
           </Reveal>
 
-          <Reveal delay={0.12}>
+          <Reveal from="right" delay={0.12}>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
               {partners.map((p) => {
                 const inner = (
@@ -506,7 +565,7 @@ export default function Home() {
       {/* ===== Мэдээ ===== */}
       <section className="relative mx-auto max-w-6xl px-6 py-24">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-          <Head index="05" eyebrow="Мэдээ" title="Технологийн" highlight="мэдээ" />
+          <Reveal><Head index="05" eyebrow="Мэдээ" title="Технологийн" highlight="мэдээ" /></Reveal>
           <Link href="/news" className="sc-btn sc-btn-ghost">
             Бүх мэдээ <ArrowRight className="h-4 w-4" />
           </Link>
@@ -520,7 +579,7 @@ export default function Home() {
       <section id="contact" className="relative mx-auto max-w-6xl px-6 py-24">
         <span className="sc-halo -left-40 top-20 h-96 w-96 opacity-20" />
         <div className="relative grid gap-14 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
+          <Reveal from="left" className="lg:col-span-5">
             <p className="sc-eyebrow"><span className="u-mute">[06]</span> — Холбоо барих</p>
             <h2 className="font-display mt-5 text-5xl font-semibold leading-none sm:text-7xl lg:text-6xl xl:text-[4.25rem]">
               <span className="text-gradient">Ярилцъя.</span>
@@ -546,7 +605,7 @@ export default function Home() {
               </a>
             </div>
           </Reveal>
-          <Reveal delay={0.12} className="lg:col-span-7">
+          <Reveal from="right" delay={0.12} className="lg:col-span-7">
             <ContactForm />
           </Reveal>
         </div>

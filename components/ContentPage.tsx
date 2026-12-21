@@ -57,8 +57,10 @@ function BlockView({ b }: { b: Block }) {
       );
     case "img":
       return (
-        <figure className="sc-card flex justify-center overflow-hidden bg-white p-4">
-          <img src={b.src} alt={b.alt} loading="lazy" className="max-h-80 w-auto object-contain" />
+        // Зургийн хоёр талын хоосон зайг тухайн зургийн бүдэгрүүлсэн, бараан хувилбараар дүүргэнэ
+        <figure className="sc-figure relative flex justify-center overflow-hidden rounded-[1.5rem] border border-[var(--line)] bg-[#0d0719]">
+          <img src={b.src} alt="" aria-hidden="true" className="sc-figure-bg absolute inset-0 h-full w-full object-cover" />
+          <img src={b.src} alt={b.alt} loading="lazy" className="relative max-h-[28rem] w-auto object-contain shadow-[0_20px_60px_-20px_rgba(0,0,0,0.7)]" />
         </figure>
       );
   }
